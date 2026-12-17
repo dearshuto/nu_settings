@@ -21,8 +21,6 @@ def git-branch-clean [] {
 # shell コマンドを利用する設定
 use std/dirs shells-aliases *
 
-use ~/.cache/starship/init.nu
-
 # yazi の設定
 def --env y [...args] {
 	let tmp = (mktemp -t "yazi-cwd.XXXXXX")
