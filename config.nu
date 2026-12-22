@@ -33,3 +33,22 @@ def --env y [...args] {
 }
 
 source ./.zoxide.nu
+
+if (which dotnet-suggest | is-not-empty) {
+    let suggest_commands = dotnet-suggest list | lines
+    let dotnet_suggest_completer = {|place|
+        let command = $place.command.0
+        let name = $command | path parse | get stem
+        if $name not-in $suggest_commands {
+            return null
+        }
+        let executable = which $command | get path | first
+        let line = $place.command | str join ' '
+        let position = $line | str length
+        dotnet-suggest get --executable $executable --position $position -- $line
+        | lines
+        | where $it != ""
+    }
+
+    $env.config.completions.external.completer = $dotnet_suggest_completer
+}
